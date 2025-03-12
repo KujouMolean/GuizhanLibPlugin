@@ -14,6 +14,7 @@ plugins {
 }
 
 repositories {
+    mavenLocal()
     mavenCentral()
     maven("https://jitpack.io/")
     maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
@@ -27,13 +28,13 @@ dependencies {
         testImplementation(dependencyNotation)
     }
 
-    implementation("net.guizhanss:guizhanlib-all:2.5.0")
+    implementation("net.guizhanss:guizhanlib-all:2.5.0-Folia")
     implementation("org.bstats:bstats-bukkit:3.1.0")
     implementation("com.google.code.findbugs:jsr305:3.0.2")
     api("com.github.houbb:pinyin:0.4.0")
 
-    compileOnlyAndTestImplementation("io.papermc.paper:paper-api:1.20.6-R0.1-SNAPSHOT")
-    compileOnlyAndTestImplementation("com.github.Slimefun:Slimefun4:RC-37")
+    compileOnlyAndTestImplementation("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
+    compileOnlyAndTestImplementation("com.github.slimefun:Slimefun:UNOFFICIAL")
 
     // mockbukkit
     testImplementation("com.github.MockBukkit:MockBukkit:v1.20-SNAPSHOT")
@@ -139,6 +140,7 @@ bukkit {
     authors = listOf("ybw0014")
     description = "A library plugin for Simplified Chinese Slimefun addons."
     website = "https://github.com/ybw0014/GuizhanLibPlugin"
+    foliaSupported = true
     depend = listOf("Slimefun")
 }
 
@@ -150,5 +152,5 @@ tasks.runServer {
         url("https://builds.guizhanss.com/api/download/ybw0014/GuizhanCraft/master/latest")
     }
     jvmArgs("-Dcom.mojang.eula.agree=true")
-    minecraftVersion("1.21.10")
+    minecraftVersion("26.3")
 }
