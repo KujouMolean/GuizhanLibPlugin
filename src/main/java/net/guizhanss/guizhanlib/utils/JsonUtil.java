@@ -11,7 +11,7 @@ import javax.annotation.Nullable;
 import java.io.BufferedReader;
 
 /**
- * @deprecated 请使用 {@link net.guizhanss.guizhanlib.common.utils.JsonUtil} 代替
+ * @deprecated Use the Gson tree API.
  */
 @Deprecated(since = "2.0.0", forRemoval = true)
 @UtilityClass
@@ -35,7 +35,14 @@ public final class JsonUtil {
 
     @Nullable
     public static JsonElement getFromPath(@Nonnull JsonObject root, @Nonnull String path) {
-        return net.guizhanss.guizhanlib.common.utils.JsonUtil.getFromPath(root, path);
+        JsonElement current = root;
+        for (String key : path.split("\\.")) {
+            if (current == null || !current.isJsonObject()) {
+                return current;
+            }
+            current = current.getAsJsonObject().get(key);
+        }
+        return current;
     }
 
 }

@@ -76,11 +76,11 @@ class UniversalUpdaterTask implements Runnable {
             stream =
                 plugin.getClass().getResourceAsStream("/updater/" + GuizhanLib.getConfigManager().getUpdaterLang() + ".json");
         } catch (Exception ex) {
-            GuizhanLib.log(Level.WARNING, "Failed to load updater language file, using default en_US.");
+            GuizhanLib.logger().log(Level.WARNING, () -> "Failed to load updater language file, using default en_US.");
             try {
                 stream = plugin.getClass().getResourceAsStream("/updater/en_US.json");
             } catch (Exception e) {
-                GuizhanLib.log(Level.SEVERE, "Failed to load default updater language file, please report this!");
+                GuizhanLib.logger().log(Level.SEVERE, () -> "Failed to load default updater language file, please report this!");
                 return false;
             }
         }
@@ -94,7 +94,7 @@ class UniversalUpdaterTask implements Runnable {
             // @formatter:on
             log(Level.INFO, "init");
         } catch (Exception ex) {
-            GuizhanLib.log(Level.SEVERE, ex, "Failed to load updater language file, please report this!");
+            GuizhanLib.logger().logThrowable(Level.SEVERE, () -> "Failed to load updater language file, please report this!", ex);
             return false;
         }
 
@@ -192,15 +192,15 @@ class UniversalUpdaterTask implements Runnable {
 
     private void log(Level level, String key, Object... args) {
         String msg = lang.get(key) != null ? lang.get(key) : key;
-        GuizhanLib.log(level, msg, args);
+        GuizhanLib.logger().log(level, () -> msg, args);
     }
 
     private void log(Level level, Throwable throwable, String key, Object... args) {
         String msg = lang.get(key) != null ? lang.get(key) : key;
         if (GuizhanLib.getConfigManager().isDebugEnabled()) {
-            GuizhanLib.log(level, throwable, msg, args);
+            GuizhanLib.logger().getLogger().log(level, throwable, () -> MessageFormat.format(msg, args));
         } else {
-            GuizhanLib.log(level, msg, args);
+            GuizhanLib.logger().log(level, () -> msg, args);
         }
     }
 }

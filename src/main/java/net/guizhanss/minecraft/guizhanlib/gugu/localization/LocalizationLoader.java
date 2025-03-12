@@ -119,9 +119,8 @@ public final class LocalizationLoader {
 
             // 年份版本
             if (majorVersion >= 26) {
-                int yearVersion = majorVersion;
-                while (yearVersion >= 26) {
-                    String versionToTry = yearVersion + ".1";
+                for (int release = minorVersion; release >= 1; release--) {
+                    String versionToTry = majorVersion + "." + release;
                     final String filename = "/minecraft-lang/" + versionToTry + "/zh_cn.json";
                     input = GuizhanLib.getInstance().getClass().getResourceAsStream(filename);
                     if (input != null) {
@@ -129,11 +128,6 @@ public final class LocalizationLoader {
                         loadedVersion = versionToTry;
                         break;
                     }
-                    yearVersion--;
-                }
-
-                if (loadedVersion == null) {
-                    minorVersion = 21;
                 }
             }
 
